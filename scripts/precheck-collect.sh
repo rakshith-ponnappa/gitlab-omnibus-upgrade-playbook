@@ -31,13 +31,22 @@ run 06-batched-migrations.txt gitlab-rails runner -e production \
   'puts "queued=#{Gitlab::Database::BackgroundMigration::BatchedMigration.queued.count}" rescue puts "batched migrations not available on this version"'
 run 07-legacy-background-migrations.txt gitlab-rails runner -e production \
   'puts "remaining=#{Gitlab::BackgroundMigration.remaining}" rescue puts "not available"'
+# GitLab's documented completeness query. The count must be 0 before the next hop. Releases without
+# this table log a WARN here.
+run 07b-unfinished-batched-migrations.txt gitlab-psql -At -c \
+  "SELECT 'unfinished=' || count(*) FROM batched_background_migrations WHERE status NOT IN (3, 6);"
 run 08-postgresql-version.txt gitlab-psql -c 'SHOW server_version;'
 run 09-disk.txt df -h
 run 10-memory.txt free -h
 run 11-os-release.txt cat /etc/os-release
 
-down_count=$(grep -c ' down ' "$out/05-migrate-status.txt" || true)
+# Only trust a zero if the status table was actually collected.
+if grep -q ' up ' "$out/05-migrate-status.txt"; then
+  down_count=$(grep -c ' down ' "$out/05-migrate-status.txt" || true)
+else
+  down_count="unknown (see 05-migrate-status.txt)"
+fi
 echo
 echo "Evidence written to: $out/"
 echo "Migrations down: ${down_count}"
-grep -h -E '^(queued|remaining)=' "$out"/06-*.txt "$out"/07-*.txt 2>/dev/null || true
+grep -h -E '^(queued|remaining|unfinished)=' "$out"/06-*.txt "$out"/07*.txt 2>/dev/null || true

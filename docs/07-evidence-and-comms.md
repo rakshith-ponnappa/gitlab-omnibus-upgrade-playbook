@@ -9,7 +9,7 @@ Capture the same set **before and after** every hop, so a diff shows exactly wha
 | Versions | `gitlab-rake gitlab:env:info`, `version-manifest.txt`, PostgreSQL `SHOW server_version` |
 | Service state | `gitlab-ctl status` |
 | Health | `gitlab-rake gitlab:check SANITIZE=true` |
-| Migrations | `db:migrate:status` down count, queued batched background migrations |
+| Migrations | `db:migrate:status` down count, queued and unfinished batched background migrations |
 | Capacity | `df -h`, `free -h` |
 | Backup | Backup file name, size and checksum; location of the secrets copy |
 | Timings | Start and end of install, migrations and smoke tests |
