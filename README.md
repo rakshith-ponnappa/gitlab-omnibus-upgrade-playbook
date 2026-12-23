@@ -45,6 +45,7 @@ flowchart TD
 | [07 Evidence and comms](docs/07-evidence-and-comms.md) | What to capture per hop, stakeholder updates |
 | [08 Operator safety](docs/08-operator-safety.md) | Working safely through bastions and VDI sessions |
 | [Hop checklist](templates/hop-checklist.md) · [Change request](templates/change-request.md) | Copy-and-fill templates |
+| [`scripts/plan-path.sh`](scripts/plan-path.sh) | Offline draft of the required stops from 15.0 to 19.x, with PostgreSQL gates |
 | [`scripts/precheck-collect.sh`](scripts/precheck-collect.sh) | Read-only evidence collector to run before and after each hop |
 
 ## Case study (anonymised)

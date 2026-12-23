@@ -13,6 +13,16 @@ Compare against the [requirements page](https://docs.gitlab.com/install/requirem
 version you are about to install. A GitLab major that needs a newer PostgreSQL won't upgrade on
 the old one.
 
+| GitLab | Minimum PostgreSQL | Maximum PostgreSQL |
+|---|---|---|
+| 19.x | 17.x | 18.x |
+| 18.x | 16.5 | 17.x |
+| 17.x | 14.14 | 16.x |
+| 16.x | 13.6 | 15.x |
+
+Checked December 2026. The maximum can depend on the minor version, so read the requirements page too.
+Do the upgrade to PostgreSQL 17 while still on 18.x, because 19.0 needs it already in place.
+
 ## Upgrading the bundled PostgreSQL
 
 ```sh

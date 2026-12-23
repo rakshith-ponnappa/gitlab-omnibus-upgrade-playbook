@@ -24,8 +24,16 @@ Notes:
 
 - Starting from 12.x you should expect **many** stops (several per major version). Always land on the
   latest patch release of each stop's minor version.
-- In recent major versions GitLab schedules required stops at predictable minor versions; confirm the
-  current list in the docs above, since it changes over time.
+- From 17.5 onwards, required stops fall at `x.2`, `x.5`, `x.8` and `x.11`. Confirm the current list in
+  the docs above, since it can change.
+- For a quick offline draft from 15.0 onwards, use [`scripts/plan-path.sh`](../scripts/plan-path.sh). It
+  also marks conditional stops and the PostgreSQL minimum before each major:
+
+  ```sh
+  ./scripts/plan-path.sh 16.7.10 19.5
+  ```
+
+  For versions before 15.0, use the Upgrade Path tool.
 - Read the **version-specific upgrade notes** for every major version you cross. They list breaking
   changes, removed features and manual steps.
 
@@ -37,6 +45,15 @@ Notes:
 | OS support | Packages stop being built for old OS releases | [Supported OSes](https://docs.gitlab.com/install/package/) |
 | Runner compatibility | Old runners can fail against new APIs | [05 Runners](05-runners-and-integrations.md) |
 | Deprecations and removals | Features you rely on may disappear | [Deprecations](https://docs.gitlab.com/update/deprecations/) |
+
+Known milestones on the way to 19.x, from the
+[GitLab 19 upgrade notes](https://docs.gitlab.com/update/versions/gitlab_19_changes/) (checked December 2026):
+
+- **PostgreSQL 17** is the minimum from 19.0. Upgrade the bundled server before installing 19.0.
+- **Ubuntu 20.04** packages end at 18.11.
+- **openSUSE Leap 15.6 and SLES 15.6** packages end at 19.6.
+- **Redis 6** is no longer supported from 19.0. Move an external Redis to 7.0 or later, or Valkey 7.2.
+- **Mattermost and Spamcheck** are removed from the Linux package in 19.0.
 
 If an OS upgrade is needed mid-path, do it at a stop **where both the old and new OS have packages**
 for that exact GitLab version, and treat it as its own window.

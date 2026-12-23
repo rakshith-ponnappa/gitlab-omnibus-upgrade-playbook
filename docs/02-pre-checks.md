@@ -29,7 +29,15 @@ A hop is only safe when the previous hop's background migrations are done.
   sudo gitlab-rails runner -e production 'puts Gitlab::BackgroundMigration.remaining'
   ```
 
-Both must return `0`. See [Background migrations](https://docs.gitlab.com/update/background_migrations/).
+Both must return `0`. A queue count can miss migrations that failed, so also run
+GitLab's own completeness query, which must return no rows:
+
+```sh
+sudo gitlab-psql -c "SELECT job_class_name, table_name, status FROM batched_background_migrations WHERE status NOT IN (3, 6);"
+```
+
+On GitLab 18.9 and later, `sudo gitlab-rake gitlab:background_migrations:list` shows each migration's
+status (on 18.8 and earlier: `gitlab:background_migrations:status`). See [Background migrations](https://docs.gitlab.com/update/background_migrations/).
 
 ## Capacity
 
